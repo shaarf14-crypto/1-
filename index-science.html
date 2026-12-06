@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار العلوم - صفائح الأرض المتحركة (أول متوسط)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #ea580c 100%);
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      width: 100%;
+      max-width: 660px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      margin-top: 10px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #ffedd5;
+      padding-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: #7c2d12;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      color: #4b5563;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.88rem;
+    }
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff7ed;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: bold;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      font-size: 0.95rem;
+    }
+    .question-card {
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .question-card.correct-card {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+    .question-card.wrong-card {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .q-num {
+      background: #c2410c;
+      color: #ffffff;
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .q-topic {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.6;
+      margin: 6px 0 14px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #1f2937;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #ea580c;
+      background: #fff7ed;
+    }
+    .option-btn.selected {
+      background: #c2410c;
+      color: #ffffff;
+      border-color: #9a3412;
+    }
+    .option-btn.correct-ans {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #15803d !important;
+    }
+    .option-btn.wrong-ans {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #b91c1c !important;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      text-align: center;
+      min-height: 22px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+    .btn-check {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .btn-new {
+      background: #c2410c;
+      color: #ffffff;
+    }
+    .result-box {
+      display: none;
+      text-align: center;
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .result-box h2 {
+      margin: 0 0 6px;
+      color: #7c2d12;
+      font-size: 1.3rem;
+    }
+    .result-box p {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #c2410c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌍 اختبار العلوم — صفائح الأرض المتحركة</h1>
+      <p class="subtitle">الصف الأول المتوسط</p>
+      <div class="badges">
+        <span class="badge">الصفائح التكتونية</span>
+        <span class="badge">حدود الصفائح</span>
+        <span class="badge">الزلازل والبراكين</span>
+      </div>
+    </header>
+
+    <div class="score-bar">
+      <span>عدد الأسئلة: ١٥</span>
+      <span id="answered-count">تمت الإجابة: ٠ / ١٥</span>
+    </div>
+
+    <div id="quiz-area"></div>
+
+    <div class="result-box" id="result-box">
+      <h2 id="result-title"></h2>
+      <p id="result-score"></p>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn btn-check" onclick="checkAnswers()">تحقق من الإجابات ✅</button>
+      <button class="action-btn btn-new" onclick="restartQuiz()">أسئلة جديدة 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    const bank = [
+      {
+        topic: 'الصفائح التكتونية',
+        q: 'ما المقصود بالصفيحة التكتونية؟',
+        options: ['قطعة كبيرة من الغلاف الصخري للأرض تطفو وتتحرك', 'طبقة الغلاف الجوي المحيطة بالأرض', 'صخور سطح القمر فقط', 'المياه الجوفية في باطن الأرض'],
+        answer: 0
+      },
+      {
+        topic: 'الصفائح التكتونية',
+        q: 'فوق أي طبقة من طبقات الأرض تتحرك الصفائح التكتونية؟',
+        options: ['الستار العلوي اللدن (اللدونة الحرارية)', 'اللب الداخلي الصلب', 'القشرة الهوائية', 'الغلاف المائي السطحي'],
+        answer: 0
+      },
+      {
+        topic: 'الصفائح التكتونية',
+        q: 'ما الذي يساعد على تحريك الصفائح الأرضية في باطن الأرض؟',
+        options: ['تيارات الحمل الحراري في الستار', 'هبوب الرياح السطحية', 'المد والجزر فقط', 'دوران الأقمار الصناعية'],
+        answer: 0
+      },
+      {
+        topic: 'الصفائح التكتونية',
+        q: 'كم تقريباً سرعة حركة الصفائح التكتونية سنوياً؟',
+        options: ['بضعة سنتيمترات كل عام', 'عدة كيلومترات في الثانية', 'مئات الكيلومترات كل يوم', 'لا تتحرك أبداً'],
+        answer: 0
+      },
+      {
+        topic: 'الصفائح التكتونية',
+        q: 'مما يتكون الغلاف الصخري للأرض؟',
+        options: ['القشرة الأرضية والجزء العلوي من الستار', 'اللب الخارجي واللب الداخلي', 'التربة والهواء فقط', 'الماء والجليد فقط'],
+        answer: 0
+      },
+      {
+        topic: 'حدود الصفائح',
+        q: 'عندما تتباعد صفيحتان أرضيتان عن بعضهما فإن نوع الحد هو:',
+        options: ['حد متباعد', 'حد متقارب', 'حد تحويلي', 'حد ثابت'],
+        answer: 0
+      },
+      {
+        topic: 'حدود الصفائح',
+        q: 'عندما تتحرك صفيحتان وتحتك إحداهما بالأخرى جانبياً دون هدم أو بناء كبير، يُسمى الحد:',
+        options: ['حد تحويلي', 'حد متباعد', 'حد بركاني فقط', 'حد قاري'],
+        answer: 0
+      },
+      {
+        topic: 'حدود الصفائح',
+        q: 'ينشأ غالباً عن تقارب صفيحتين قاريتين معاً:',
+        options: ['سلاسل جبلية شاهقة', 'تكون المحيطات الواسعة فجأة', 'اختفاء الغلاف الجوي', 'برودة باطن الأرض'],
+        answer: 0
+      },
+      {
+        topic: 'حدود الصفائح',
+        q: 'عند تباعد الصفائح في قاع المحيط تندفع الصهارة لأعلى وتكوّن:',
+        options: ['أخاديد هوائية', 'ظهور وسط المحيط وقشرة جديدة', 'صحاري رملية', 'أنهار جليدية'],
+        answer: 1
+      },
+      {
+        topic: 'حدود الصفائح',
+        q: 'عندما تغوص صفيحة محيطية أثقل أسفل صفيحة أخرى عند الحد المتقارب، ماذا يتكوّن غالباً؟',
+        options: ['خندق بحري وبركان قوسي', 'كثبان رملية', 'سهل فيضي', 'بحيرة مالحة'],
+        answer: 0
+      },
+      {
+        topic: 'الزلازل والبراكين',
+        q: 'أين تتركز معظم الزلازل والبراكين على سطح الأرض؟',
+        options: ['على طول حدود الصفائح التكتونية', 'في وسط الصحاري الجافة فقط', 'في أعماق الفضاء', 'تحت القطبين فقط'],
+        answer: 0
+      },
+      {
+        topic: 'الزلازل والبراكين',
+        q: 'ما سبب حدوث الزلازل غالباً عند حدود الصفائح؟',
+        options: ['انزلاق الصخور المفاجئ وتحرر الطاقة المختزنة', 'سقوط الأمطار الغزيرة', 'تغير فصول السنة', 'ارتفاع درجة حرارة الجو'],
+        answer: 0
+      },
+      {
+        topic: 'الزلازل والبراكين',
+        q: 'ماذا يُسمى النطاق النشط بالبراكين والزلازل حول المحيط الهادئ؟',
+        options: ['حزام النار', 'الحزام الأخضر', 'المدار القطبي', 'خط الاستواء المائي'],
+        answer: 0
+      },
+      {
+        topic: 'الزلازل والبراكين',
+        q: 'أي من الظواهر الآتية ترتبط مباشرة بحركة الصفائح الأرضية؟',
+        options: ['الزلازل والبراكين وتكون الجبال', 'الكسوف والخسوف', 'تبخر مياه البحار', 'تعاقب الليل والنهار'],
+        answer: 0
+      },
+      {
+        topic: 'الزلازل والبراكين',
+        q: 'ما الذي ينتج عندما تنكسر الصخور وتتحرك فجأة في باطن الأرض مسببة اهتزاز سطحها؟',
+        options: ['زلزال', 'سراب', 'قوس قزح', 'مد جوي'],
+        answer: 0
+      }
+    ];
+
+    let questions = [];
+    let userAnswers = {};
+    let isChecked = false;
+
+    function toArabicDigits(num) {
+      const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(num).replace(/\d/g, d => arabicDigits[d]);
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function restartQuiz() {
+      userAnswers = {};
+      isChecked = false;
+      document.getElementById('result-box').style.display = 'none';
+
+      questions = shuffle(bank).map((item, idx) => {
+        const indexedOptions = item.options.map((text, i) => ({
+          text,
+          isCorrect: i === item.answer
+        }));
+        const shuffledOptions = shuffle(indexedOptions);
+        const correctIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
+        return {
+          id: idx,
+          topic: item.topic,
+          q: item.q,
+          options: shuffledOptions.map(o => o.text),
+          answer: correctIndex
+        };
+      });
+
+      renderQuiz();
+      updateCounter();
+    }
+
+    function renderQuiz() {
+      const quizArea = document.getElementById('quiz-area');
+      quizArea.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `card-${q.id}`;
+
+        const optionsHtml = q.options.map((opt, oIdx) => `
+          <button
+            type="button"
+            class="option-btn"
+            id="opt-${q.id}-${oIdx}"
+            onclick="selectOption(${q.id}, ${oIdx})"
+          >${opt}</button>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">السؤال ${toArabicDigits(idx + 1)}</span>
+            <span class="q-topic">${q.topic}</span>
+          </div>
+          <div class="q-text">${q.q}</div>
+          <div class="options-grid">${optionsHtml}</div>
+          <div class="feedback" id="fb-${q.id}"></div>
+        `;
+
+        quizArea.appendChild(card);
+      });
+    }
+
+    function selectOption(qId, optIdx) {
+      if (isChecked) return;
+      userAnswers[qId] = optIdx;
+
+      const q = questions[qId];
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${qId}-${idx}`);
+        if (idx === optIdx) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
+      });
+
+      updateCounter();
+    }
+
+    function updateCounter() {
+      const count = Object.keys(userAnswers).length;
+      document.getElementById('answered-count').textContent =
+        `تمت الإجابة: ${toArabicDigits(count)} / ١٥`;
+    }
+
+    function checkAnswers() {
+      if (Object.keys(userAnswers).length < questions.length) {
+        alert('أجب عن جميع الأسئلة الخمسة عشر أولاً قبل التحقق!');
+        return;
+      }
+
+      isChecked = true;
+      let score = 0;
+
+      questions.forEach(q => {
+        const selected = userAnswers[q.id];
+        const card = document.getElementById(`card-${q.id}`);
+        const fb = document.getElementById(`fb-${q.id}`);
+
+        q.options.forEach((_, idx) => {
+          const btn = document.getElementById(`opt-${q.id}-${idx}`);
+          btn.disabled = true;
+          btn.classList.remove('selected');
+
+          if (idx === q.answer) {
+            btn.classList.add('correct-ans');
+          } else if (idx === selected && selected !== q.answer) {
+            btn.classList.add('wrong-ans');
+          }
+        });
+
+        if (selected === q.answer) {
+          score++;
+          card.classList.add('correct-card');
+          fb.style.color = '#15803d';
+          fb.textContent = 'أحسنت! إجابة صحيحة 🌟';
+        } else {
+          card.classList.add('wrong-card');
+          fb.style.color = '#b91c1c';
+          fb.textContent = `إجابة خاطئة — الصحيح هو: ${q.options[q.answer]}`;
+        }
+      });
+
+      const resultBox = document.getElementById('result-box');
+      const resultTitle = document.getElementById('result-title');
+      const resultScore = document.getElementById('result-score');
+
+      resultBox.style.display = 'block';
+      resultScore.textContent = `درجتك: ${toArabicDigits(score)} من ١٥`;
+
+      if (score === 15) {
+        resultTitle.textContent = 'ممتاز جداً! درجة كاملة ١٥ / ١٥ 🏆';
+      } else if (score >= 11) {
+        resultTitle.textContent = 'أحسنت! أداء رائع 👏';
+      } else if (score >= 8) {
+        resultTitle.textContent = 'جيد! راجع الإجابات وأعد المحاولة 💪';
+      } else {
+        resultTitle.textContent = 'حاول مرة أخرى، ستتحسن بإذن الله 🌱';
+      }
+
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    restartQuiz();
+  </script>
+</body>
+</html>
