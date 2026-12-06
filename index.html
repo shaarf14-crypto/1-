@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار العلوم - صفائح الأرض المتحركة (أول متوسط)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #ea580c 100%);
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      width: 100%;
+      max-width: 660px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      margin-top: 10px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #ffedd5;
+      padding-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: #7c2d12;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      color: #4b5563;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.88rem;
+    }
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff7ed;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: bold;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      font-size: 0.95rem;
+    }
+    .question-card {
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .question-card.correct-card {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+    .question-card.wrong-card {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .q-num {
+      background: #c2410c;
+      color: #ffffff;
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .q-topic {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.6;
+      margin: 6px 0 14px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #1f2937;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #ea580c;
+      background: #fff7ed;
+    }
+    .option-btn.selected {
+      background: #c2410c;
+      color: #ffffff;
+      border-color: #9a3412;
+    }
+    .option-btn.correct-ans {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #15803d !important;
+    }
+    .option-btn.wrong-ans {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #b91c1c !important;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      text-align: center;
+      min-height: 22px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+    .btn-check {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .btn-new {
+      background: #c2410c;
+      color: #ffffff;
+    }
+    .result-box {
+      display: none;
+      text-align: center;
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .result-box h2 {
+      margin: 0 0 6px;
+      color: #7c2d12;
+      font-size: 1.3rem;
+    }
+    .result-box p {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #c2410c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌍 اختبار العلوم — صفائح الأرض المتحركة</h1>
+      <p class="subtitle">الصف الأول المتوسط</p>
+      <div class="badges">
+        <span class="badge">الصفائح التكتونية</span>
+        <span class="badge">حدود الصفائح</span>
+        <span class="badge">الزلازل والبراكين</span>
+      </div>
+    </header>
+
+    <div class="score-bar">
+      <span>عدد الأسئلة: ١٥</span>
+      <span id="answered-count">تمت الإجابة: ٠ / ١٥</span>
+    </div>
+
+    <div id="quiz-area"></div>
+
+    <div class="result-box" id="result-box">
+      <h2 id="result-title"></h2>
+      <p id="result-score"></p>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn btn-check" onclick="checkAnswers()">تحقق من الإجابات ✅</button>
+      <button class="action-btn btn-new" onclick="restartQuiz()">أسئلة جديدة 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    const bank = [
+      // الصفائح التكتونية وحركتها
+      {
+        topic: 'الصفائح التكتونية',
+        q: 'ما المقصود بالصفيحة التكتونية؟',
+        options: ['قطعة كبيرة من الغلاف الصخري للأرض تطفو وتتحرك', 'طبقة الغلاف
